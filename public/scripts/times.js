@@ -1,5 +1,5 @@
 import { h } from 'preact';
-import { useClockerContext } from './context.js';
+import { useAppContext } from './context.js';
 import {
   formatTime,
   formatDateTime,
@@ -8,7 +8,7 @@ import {
 } from './formatting.js';
 
 export function Times() {
-  const { times } = useClockerContext();
+  const { times } = useAppContext();
 
   return h('div', null,
     h('ul', null, times.map(Time))

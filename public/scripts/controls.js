@@ -1,5 +1,5 @@
 import { h } from 'preact';
-import { useClockerContext } from './context.js';
+import { useAppContext } from './context.js';
 
 export function Controls() {
   const {
@@ -8,7 +8,7 @@ export function Controls() {
     addGroup,
     clockIn,
     clockOut
-  } = useClockerContext();
+  } = useAppContext();
 
   const isClockedIn = getActiveTimes().length > 0;
 

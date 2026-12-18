@@ -1,17 +1,17 @@
 import { h, createContext } from 'preact';
 import { useCallback, useContext, useEffect, useReducer } from 'preact/hooks';
 import { encode, decode } from './encoding.js';
-import { clockerReducer } from './reducer.js';
+import { appReducer } from './reducer.js';
 
-const ClockerContext = createContext(null);
+const AppContext = createContext(null);
 const initialState = { times: [], groups: [] };
 
-export function useClockerContext() {
-  return useContext(ClockerContext);
+export function useAppContext() {
+  return useContext(AppContext);
 }
 
-export function ClockerProvider({ children }) {
-  const [state, dispatch] = useReducer(clockerReducer, initialState);
+export function AppProvider({ children }) {
+  const [state, dispatch] = useReducer(appReducer, initialState);
 
   useEffect(() => {
     const urlEncoded = new URLSearchParams(document.location.search).get('t');
@@ -34,7 +34,7 @@ export function ClockerProvider({ children }) {
     window.localStorage.setItem('t', encoded);
   }, [state]);
 
-  return h(ClockerContext.Provider, {
+  return h(AppContext.Provider, {
     value: {
       state,
       dispatch,

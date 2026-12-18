@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomInt } from 'node:crypto';
 import test from 'node:test';
-import { clockerReducer } from '../public/scripts/reducer.js';
+import { appReducer } from '../public/scripts/reducer.js';
 import {
   mockDays,
   mockHours,
@@ -14,7 +14,7 @@ test.suite('reducer', () => {
   test('Loads state', () => {
     const { times, groups } = mockOrderedState();
 
-    const state = clockerReducer({ times: [], groups: [] }, {
+    const state = appReducer({ times: [], groups: [] }, {
       type: 'LOAD_STATE',
       payload: {
         times,
@@ -31,7 +31,7 @@ test.suite('reducer', () => {
   test('Sorts disordered state on load', () => {
     const { times, groups } = mockOrderedState();
 
-    const state = clockerReducer({ times: [], groups: [] }, {
+    const state = appReducer({ times: [], groups: [] }, {
       type: 'LOAD_STATE',
       payload: {
         times: [times[2], times[4], times[0], times[1], times[3]],
@@ -49,7 +49,7 @@ test.suite('reducer', () => {
     const group = mockGroup();
     const inTs = group.touched + mockDays();
 
-    const state = clockerReducer({ times: [], groups: [group] }, {
+    const state = appReducer({ times: [], groups: [group] }, {
       type: 'CLOCK_IN',
       payload: {
         group: group.id,
@@ -67,7 +67,7 @@ test.suite('reducer', () => {
     const group = mockGroup();
     const inTs = group.touched + mockDays();
 
-    const state = clockerReducer({ times: [], groups: [group] }, {
+    const state = appReducer({ times: [], groups: [group] }, {
       type: 'CLOCK_IN',
       payload: {
         group: group.id,
@@ -85,7 +85,7 @@ test.suite('reducer', () => {
     const { times, groups } = mockOrderedState();
     const inTs = groups[0].touched + mockDays();
 
-    const state = clockerReducer({ times, groups }, {
+    const state = appReducer({ times, groups }, {
       type: 'CLOCK_IN',
       payload: {
         group: groups[1].id,
@@ -104,7 +104,7 @@ test.suite('reducer', () => {
     const time = mockTime(group, { out: null });
     const outTs = time.in + mockHours();
 
-    const state = clockerReducer({ times: [time], groups: [group] }, {
+    const state = appReducer({ times: [time], groups: [group] }, {
       type: 'CLOCK_OUT',
       payload: {
         index: 0,
@@ -123,7 +123,7 @@ test.suite('reducer', () => {
     const time = mockTime(group, { out: null });
     const outTs = time.in + mockHours();
 
-    const state = clockerReducer({ times: [time], groups: [group] }, {
+    const state = appReducer({ times: [time], groups: [group] }, {
       type: 'CLOCK_OUT',
       payload: {
         index: 0,
@@ -142,7 +142,7 @@ test.suite('reducer', () => {
     const outTs = times[0].in + mockHours();
     times.unshift(mockTime(groups[1], { in: times[2].in + 1000, out: null }));
 
-    const state = clockerReducer({ times, groups }, {
+    const state = appReducer({ times, groups }, {
       type: 'CLOCK_OUT',
       payload: {
         index: 0,
@@ -163,7 +163,7 @@ test.suite('reducer', () => {
     });
     const outTs = times[0].in + mockDays();
 
-    const state = clockerReducer({ times, groups }, {
+    const state = appReducer({ times, groups }, {
       type: 'CLOCK_OUT',
       payload: {
         index: 2,
@@ -182,7 +182,7 @@ test.suite('reducer', () => {
       groups: [{}, {}]
     });
 
-    const state = clockerReducer({ times, groups: [groups[1]] }, {
+    const state = appReducer({ times, groups: [groups[1]] }, {
       type: 'ADD_GROUP',
       payload: groups[0]
     });
@@ -198,7 +198,7 @@ test.suite('reducer', () => {
       groups: [{}, {}, {}]
     });
 
-    const state = clockerReducer({ times, groups: [groups[0], groups[2]] }, {
+    const state = appReducer({ times, groups: [groups[0], groups[2]] }, {
       type: 'ADD_GROUP',
       payload: groups[1]
     });

@@ -1,4 +1,4 @@
 import { h, render } from 'preact';
-import { Clocker } from './clocker.js';
+import { App } from './app.js';
 
-render(h(Clocker), document.querySelector('main'));
+render(h(App), document.querySelector('main'));

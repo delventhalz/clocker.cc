@@ -1,6 +1,6 @@
 import { sortTimes, sortGroups } from './sorting.js';
 
-export function clockerReducer(state, action) {
+export function appReducer(state, action) {
   switch (action.type) {
   case 'LOAD_STATE':
     return {
